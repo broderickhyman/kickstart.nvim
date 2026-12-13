@@ -867,7 +867,7 @@ do
     'stylua',
     'prettier',
     'rust-analyzer',
-    'codelldb',
+    'tree-sitter-cli', -- Required by nvim-treesitter to build parsers
     'html-lsp',
     'roslyn',
     'angular-language-server',
@@ -887,7 +887,8 @@ do
   end
 
   -- [[ Rust LSP ]]
-  vim.pack.add { { src = gh 'mrcjkb/rustaceanvim', version = vim.version.range '6.*' } }
+  -- Only loaded on machines with codelldb, either on the PATH or installed with `:MasonInstall codelldb`
+  if vim.fn.executable 'codelldb' == 1 then vim.pack.add { { src = gh 'mrcjkb/rustaceanvim', version = vim.version.range '6.*' } } end
 
   -- [[ TypeScript LSP ]]
   vim.pack.add {
